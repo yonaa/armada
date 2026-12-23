@@ -57,10 +57,10 @@ const badgeStatus: Record<ActivityStatus, BadgeStatus> = { sesuai: 'siap', 'di-b
     <p class="mt-1 max-w-[72ch] text-ui-text">{{ headline.detail }}</p>
     <p class="scope-label mt-1 max-w-[72ch]">
       <GlossaryTerm code="Realisasi" /> 4 pekan terakhir yang sudah selesai. Sesuai rencana bila {{ ACHIEVEMENT_TARGET_PERCENT }}% atau lebih
-      <GlossaryTerm code="Perjalanan">perjalanan</GlossaryTerm> terlaksana (garis oranye).
+      <GlossaryTerm code="Perjalanan">perjalanan</GlossaryTerm> terlaksana (garis toska).
     </p>
 
-    <section class="mt-8 max-w-3xl" aria-labelledby="activity-weeks-title">
+    <section class="panel mt-8 max-w-3xl" aria-labelledby="activity-weeks-title">
       <h2 id="activity-weeks-title" class="h-section">Terlaksana per pekan</h2>
       <p class="scope-label mt-1">Ketuk pekan untuk melihat pekan itu saja.</p>
       <ul class="mt-3">
@@ -68,7 +68,7 @@ const badgeStatus: Record<ActivityStatus, BadgeStatus> = { sesuai: 'siap', 'di-b
           <button
             type="button"
             :aria-pressed="selectedWeek === week.weekStart"
-            :class="cn('grid w-full grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] items-center gap-x-3 gap-y-1 border-t border-ui-border px-1 py-2 text-left hover:bg-ui-elevated sm:grid-cols-[10rem_minmax(0,1fr)_10rem]', selectedWeek === week.weekStart && 'bg-ui-elevated')"
+            :class="cn('grid w-full grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded px-2 py-2 text-left hover:bg-ui-elevated sm:grid-cols-[10rem_minmax(0,1fr)_10rem]', selectedWeek === week.weekStart && 'bg-ui-primary/15')"
             :data-activity-week="week.weekStart"
             @click="selectedWeek = selectedWeek === week.weekStart ? null : week.weekStart"
           >
@@ -80,7 +80,7 @@ const badgeStatus: Record<ActivityStatus, BadgeStatus> = { sesuai: 'siap', 'di-b
       </ul>
     </section>
 
-    <section class="mt-12" aria-labelledby="activity-units-title">
+    <section class="panel mt-12" aria-labelledby="activity-units-title">
       <h2 id="activity-units-title" class="h-section">Capaian per divisi</h2>
       <p class="scope-label mt-1">Capaian terendah di atas. Ketuk nama divisi atau depo untuk rinciannya.</p>
       <ul class="mt-3">
@@ -105,7 +105,7 @@ const badgeStatus: Record<ActivityStatus, BadgeStatus> = { sesuai: 'siap', 'di-b
       </ul>
     </section>
 
-    <section class="mt-12 max-w-4xl" aria-labelledby="cancelled-title">
+    <section class="panel mt-12 max-w-4xl" aria-labelledby="cancelled-title">
       <h2 id="cancelled-title" class="h-section">Perjalanan batal</h2>
       <p class="scope-label mt-1">Batal = tidak jadi berangkat; berhenti di jalan = kembali sebelum sampai tujuan. Izin berangkat termasuk alasan.</p>
       <ChipGroup v-model="reason" class="mt-4" :options="reasonOptions" label="Saring menurut alasan" data-cancel-reason />

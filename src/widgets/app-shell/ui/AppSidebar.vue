@@ -15,20 +15,20 @@ const currentPath = useHashRoute()
   <div v-if="isDrawerOpen" class="fixed inset-0 z-[1040] bg-black/50 md:hidden" @click="emit('closeDrawer')" />
   <aside
     :class="cn(
-      'fixed inset-y-0 left-0 z-[1050] flex flex-col border-r border-ui-border bg-ui-bg transition-[width,transform] md:sticky md:top-0 md:h-dvh md:translate-x-0',
+      'fixed inset-y-0 left-0 z-[1050] flex flex-col border-r border-ui-border bg-ui-base transition-[width,transform] md:sticky md:top-0 md:h-dvh md:translate-x-0',
       isExpanded || isDrawerOpen ? 'w-[240px]' : 'w-[72px]',
       isDrawerOpen ? 'translate-x-0' : '-translate-x-full',
     )"
     aria-label="Navigasi"
   >
     <div class="flex h-14 items-center px-6">
-      <button type="button" class="hidden text-ui-muted hover:text-ui-hi md:block" :aria-label="isExpanded ? 'Ciutkan menu' : 'Lebarkan menu'" :aria-expanded="isExpanded" @click="emit('toggle')">
+      <button type="button" class="-m-[7px] hidden h-8 w-8 place-items-center rounded text-ui-muted hover:bg-ui-bg hover:text-ui-hi md:grid" :aria-label="isExpanded ? 'Ciutkan menu' : 'Lebarkan menu'" :aria-expanded="isExpanded" @click="emit('toggle')">
         <PanelLeft :size="18" />
       </button>
-      <button type="button" class="grid h-10 w-10 place-items-center text-ui-muted hover:text-ui-hi md:hidden" aria-label="Tutup menu" @click="emit('closeDrawer')">
+      <button type="button" class="grid h-10 w-10 place-items-center rounded text-ui-muted hover:bg-ui-bg hover:text-ui-hi md:hidden" aria-label="Tutup menu" @click="emit('closeDrawer')">
         <X :size="18" />
       </button>
-      <span v-if="isExpanded || isDrawerOpen" class="ml-3 text-sm font-semibold text-ui-hi">{{ TITLE }}</span>
+      <span v-if="isExpanded || isDrawerOpen" class="ml-3 text-base font-bold text-ui-hi">{{ TITLE }}</span>
     </div>
     <nav class="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3">
       <template v-for="(group, groupIndex) in NAVIGATION" :key="groupIndex">
@@ -41,8 +41,8 @@ const currentPath = useHashRoute()
           :aria-current="item.path === currentPath ? 'page' : undefined"
           :data-nav="item.path"
           :class="cn(
-            'flex min-h-10 items-center gap-3 border-l-2 px-[10px] text-sm',
-            item.path === currentPath ? 'border-ui-primary bg-ui-primary/10 text-ui-primary-ink' : 'border-transparent text-ui-text hover:bg-ui-elevated hover:text-ui-hi',
+            'flex min-h-10 items-center gap-3 rounded px-3 text-sm font-semibold',
+            item.path === currentPath ? 'bg-ui-primary/15 text-ui-primary-ink' : 'text-ui-muted hover:bg-ui-bg hover:text-ui-hi',
           )"
           @click="emit('closeDrawer')"
         >

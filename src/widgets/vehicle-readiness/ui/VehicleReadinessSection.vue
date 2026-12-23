@@ -31,7 +31,7 @@ const total = computed(() => {
   <section class="mt-16" aria-labelledby="vehicle-title" data-vehicle-section>
     <h2 id="vehicle-title" class="h-section">Kesiapan {{ noun }} dan awak</h2>
     <p v-if="showHeadline" class="headline mt-2" data-vehicle-headline>{{ vehicleSummary.sentence }}</p>
-    <p class="text-ui-text">{{ vehicleSummary.detail }} Target kesiapan {{ READY_TARGET_PERCENT }}% (contoh, garis oranye).</p>
+    <p class="text-ui-text">{{ vehicleSummary.detail }} Target kesiapan {{ READY_TARGET_PERCENT }}% (contoh, garis toska).</p>
     <p class="scope-label mt-1">Cakupan: semua divisi {{ noun }} di {{ scopeContext.label }}. Angka dihitung dari data tiap {{ noun }}.</p>
 
     <div v-if="!isOperator" class="mt-4 hidden md:block">

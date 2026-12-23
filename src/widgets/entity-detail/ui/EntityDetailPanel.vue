@@ -50,13 +50,13 @@ onBeforeUnmount(() => document.removeEventListener('keydown', handleKeyDown))
 
 <template>
   <div class="fixed inset-0 z-[1200] bg-black/50" @click="readinessStore.clearSelection()" />
-  <aside class="fixed inset-y-0 right-0 z-[1210] flex w-full max-w-[460px] flex-col border-l border-ui-border bg-ui-bg" role="dialog" aria-modal="true" :aria-label="view?.title ?? 'Rincian'" data-detail-panel>
+  <aside class="fixed inset-y-0 right-0 z-[1210] flex w-full max-w-[460px] flex-col sm:rounded-l-card border-l border-ui-border bg-ui-bg" role="dialog" aria-modal="true" :aria-label="view?.title ?? 'Rincian'" data-detail-panel>
     <header class="flex items-start justify-between gap-3 border-b border-ui-border px-4 py-3">
       <div class="min-w-0">
-        <p class="text-xs uppercase text-ui-muted">{{ view?.kindLabel }}</p>
-        <h2 class="text-lg font-semibold text-ui-hi" data-detail-title>{{ view?.title ?? 'Data tidak ditemukan' }}</h2>
+        <p class="text-xs font-bold text-ui-muted">{{ view?.kindLabel }}</p>
+        <h2 class="text-xl font-bold text-ui-hi" data-detail-title>{{ view?.title ?? 'Data tidak ditemukan' }}</h2>
       </div>
-      <button type="button" class="grid h-10 w-10 shrink-0 place-items-center text-ui-muted hover:text-ui-hi" aria-label="Tutup rincian" @click="readinessStore.clearSelection()">
+      <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded text-ui-muted hover:bg-ui-elevated hover:text-ui-hi" aria-label="Tutup rincian" @click="readinessStore.clearSelection()">
         <X :size="18" />
       </button>
     </header>

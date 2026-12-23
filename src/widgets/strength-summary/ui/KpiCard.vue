@@ -10,7 +10,7 @@ const icons: Record<string, unknown> = { bus: Bus, truck: Truck, ship: Ship, pla
 </script>
 
 <template>
-  <article class="num border border-ui-border bg-ui-bg p-4" :data-kpi="summary.category">
+  <article class="num panel" :data-kpi="summary.category">
     <header class="flex items-center gap-2">
       <component :is="icons[summary.icon]" :size="18" class="text-ui-text" />
       <h3 class="flex-1 text-sm font-semibold text-ui-hi">

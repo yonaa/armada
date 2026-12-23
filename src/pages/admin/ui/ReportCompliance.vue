@@ -11,7 +11,7 @@ const readinessStore = useReadinessStore()
 </script>
 
 <template>
-  <section aria-labelledby="compliance-title" data-compliance>
+  <section class="panel" aria-labelledby="compliance-title" data-compliance>
     <h2 id="compliance-title" class="h-section">Kepatuhan laporan</h2>
     <p class="scope-label mt-1">Laporan dianggap terlambat setelah 24 jam. Terlama di atas.</p>
     <ul class="mt-4">

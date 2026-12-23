@@ -29,7 +29,7 @@ onMounted(() => {
             <ChevronRight :size="14" class="text-ui-dimmed" />
             <span class="text-ui-primary-ink" aria-current="page">{{ title }}</span>
           </nav>
-          <h1 class="mt-1 text-xl font-semibold text-ui-hi"><slot name="title">{{ title }}</slot></h1>
+          <h1 class="mt-1 text-2xl font-bold text-ui-hi"><slot name="title">{{ title }}</slot></h1>
         </div>
         <ScopeFilter v-if="hasScopeFilter" />
       </div>

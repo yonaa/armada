@@ -15,7 +15,7 @@ const visibleActions = computed(() => (isShowingAll.value ? actions.value : acti
 </script>
 
 <template>
-  <section aria-labelledby="action-list-title" data-action-list>
+  <section class="panel" aria-labelledby="action-list-title" data-action-list>
     <h3 id="action-list-title" class="text-base font-semibold text-ui-hi">
       Perlu tindakan <span class="font-normal text-ui-muted">({{ actions.length }})</span>
     </h3>

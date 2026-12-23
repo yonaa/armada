@@ -40,7 +40,7 @@ onMounted(() => {
             <ChevronRight :size="14" class="text-ui-dimmed" />
             <span class="text-ui-primary-ink" aria-current="page">Kesiapan armada</span>
           </nav>
-          <h1 class="mt-1 text-xl font-semibold text-ui-hi">Kesiapan <GlossaryTerm code="Armada">semua armada</GlossaryTerm></h1>
+          <h1 class="mt-1 text-2xl font-bold text-ui-hi">Kesiapan <GlossaryTerm code="Armada">semua armada</GlossaryTerm></h1>
         </div>
         <RoleSwitch />
       </div>

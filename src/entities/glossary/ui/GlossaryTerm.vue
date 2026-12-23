@@ -24,7 +24,7 @@ function openKamus() {
     <button
       ref="trigger"
       type="button"
-      class="cursor-help border-b border-dotted border-current text-inherit"
+      class="hit hit-wide cursor-help border-b border-dotted border-current text-inherit"
       :aria-label="`${code}: ${entry.term}. Lihat arti`"
       :aria-expanded="isOpen"
       data-term

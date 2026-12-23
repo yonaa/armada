@@ -38,7 +38,7 @@ const detail = computed(() =>
     <p class="headline mt-3 max-w-[60ch] md:text-2xl" data-headline>{{ headline }}</p>
     <p class="mt-1 max-w-[72ch] text-ui-text" data-headline-detail>{{ detail }}</p>
 
-    <div class="mt-8 grid grid-cols-1 gap-8 xl:grid-cols-5">
+    <div class="mt-8 grid grid-cols-1 items-start gap-8 xl:grid-cols-5">
       <ActionList class="xl:col-span-3" />
       <FreshnessNote />
       <StatusLegend />

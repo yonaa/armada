@@ -14,7 +14,7 @@ const noun = computed(() => CATEGORIES.find((definition) => definition.category 
 </script>
 
 <template>
-  <section aria-labelledby="depot-breakdown-title" data-depot-breakdown>
+  <section class="panel" aria-labelledby="depot-breakdown-title" data-depot-breakdown>
     <h3 id="depot-breakdown-title" class="text-sm font-semibold text-ui-hi">Per depo, terendah di atas</h3>
     <p v-if="!rows.length" class="mt-2 text-ui-text">Tidak ada {{ noun }} di {{ scopeContext.label }}.</p>
     <ul class="mt-2 grid grid-cols-1 gap-x-6 md:grid-cols-2">

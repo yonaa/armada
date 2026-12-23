@@ -21,7 +21,7 @@ function positionText(row: VehicleRow) {
       <thead>
         <tr v-if="showCrew">
           <th colspan="7" />
-          <th :colspan="CREW_ROLES.length" class="border-l border-ui-border !text-center">Jumlah awak siap berangkat</th>
+          <th :colspan="CREW_ROLES.length" class="!text-center">Jumlah awak siap berangkat</th>
         </tr>
         <tr>
           <th class="w-[120px]"><GlossaryTerm code="Divisi" /></th>
@@ -44,7 +44,7 @@ function positionText(row: VehicleRow) {
           <td colspan="2" class="font-normal">{{ group.count.readyPercent }}% siap</td>
           <td v-for="crewRole in showCrew ? CREW_ROLES : []" :key="crewRole.role" class="r">{{ group.crew[crewRole.role] }}</td>
         </tr>
-        <tr v-for="row in group.rows" :key="row.unit.id" class="bg-ui-bg even:bg-ui-elevated/60" :data-unit-row="row.unit.id">
+        <tr v-for="row in group.rows" :key="row.unit.id" class="hover:bg-ui-elevated/60" :data-unit-row="row.unit.id">
           <td><EntityLink kind="unit" :id="row.unit.id">{{ row.unit.name }}</EntityLink></td>
           <td>{{ row.typeLabel }}</td>
           <td>
@@ -64,7 +64,7 @@ function positionText(row: VehicleRow) {
         </tr>
       </tbody>
       <tfoot v-if="groups.length > 1">
-        <tr class="border-t-2 border-ui-hi font-semibold text-ui-hi">
+        <tr class="total text-ui-hi">
           <td colspan="3" class="px-2 py-2">Jumlah semua wilayah</td>
           <td class="r px-2" data-grand-total>{{ total.total }}</td>
           <td class="r px-2" data-grand-ready>{{ total.ready }}</td>

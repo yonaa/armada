@@ -32,7 +32,7 @@ function choose(value: T) {
       :aria-expanded="isOpen"
       aria-haspopup="listbox"
       data-dd
-      class="flex min-h-10 max-w-full items-center gap-1.5 border border-ui-border bg-ui-bg px-3 text-sm text-ui-text hover:border-ui-border-accented"
+      class="flex min-h-10 max-w-full items-center gap-1.5 rounded border border-ui-border-accented px-3 text-sm text-ui-text hover:border-ui-primary"
       @click="isOpen = !isOpen"
     >
       <span v-if="label" class="shrink-0 text-ui-muted">{{ label }}</span>
@@ -40,20 +40,20 @@ function choose(value: T) {
       <ChevronDown :size="16" class="shrink-0 transition-transform" :class="isOpen && 'rotate-180'" />
     </button>
     <AppPopover v-if="isOpen" :anchor="trigger" :title="title ?? label ?? 'Pilih'" :width="260" @close="isOpen = false">
-      <div role="listbox" class="flex flex-col">
+      <div role="listbox" class="flex flex-col gap-0.5">
         <button
           v-for="option in options"
           :key="option.value"
           type="button"
           role="option"
           :aria-selected="option.value === model"
-          class="flex min-h-10 items-center justify-between gap-3 px-2 py-1.5 text-left hover:bg-ui-elevated"
-          :class="option.value === model ? 'text-ui-primary-ink' : 'text-ui-text'"
+          class="flex min-h-10 items-center justify-between gap-3 rounded px-2.5 py-1.5 text-left"
+          :class="option.value === model ? 'bg-ui-primary/15 font-semibold text-ui-primary-ink' : 'text-ui-text hover:bg-ui-elevated'"
           @click="choose(option.value)"
         >
           <span>
             {{ option.label }}
-            <span v-if="option.description" class="block text-xs text-ui-muted">{{ option.description }}</span>
+            <span v-if="option.description" class="block text-xs font-normal text-ui-muted">{{ option.description }}</span>
           </span>
           <Check v-if="option.value === model" :size="16" aria-label="Dipilih" />
         </button>

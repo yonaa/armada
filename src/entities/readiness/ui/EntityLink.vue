@@ -19,7 +19,7 @@ const hints: Record<EntityKind, string> = {
 <template>
   <button
     type="button"
-    :class="cn('text-left underline decoration-ui-border-accented underline-offset-2 hover:text-ui-primary-ink hover:decoration-ui-primary', props.class)"
+    :class="cn('hit rounded-sm text-left underline decoration-ui-border-accented underline-offset-2 hover:text-ui-primary-ink hover:decoration-ui-primary', props.class)"
     :title="hints[kind]"
     :data-entity="`${kind}:${id}`"
     @click.stop="readinessStore.select({ kind, id })"

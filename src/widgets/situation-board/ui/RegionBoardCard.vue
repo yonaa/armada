@@ -9,7 +9,7 @@ defineProps<{ board: RegionBoard }>()
 </script>
 
 <template>
-  <article class="border border-ui-border bg-ui-bg p-4" :data-region-board="board.region.id">
+  <article class="panel" :data-region-board="board.region.id">
     <header class="flex items-start justify-between gap-2">
       <div class="min-w-0">
         <EntityLink kind="region" :id="board.region.id" class="font-semibold text-ui-hi">{{ board.region.name }}</EntityLink>
@@ -21,7 +21,7 @@ defineProps<{ board: RegionBoard }>()
     <ul class="mt-3">
       <li v-for="entry in board.categories" :key="entry.category" class="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-2 border-t border-ui-border py-1.5">
         <a :href="`#/${entry.category}`" class="underline decoration-ui-border-accented underline-offset-2 hover:text-ui-primary-ink">{{ entry.name }}</a>
-        <span class="flex h-2 bg-ui-accented" role="img" :aria-label="`${entry.count.ready} dari ${entry.count.total} siap`">
+        <span class="flex h-2 overflow-hidden rounded-full bg-ui-accented" role="img" :aria-label="`${entry.count.ready} dari ${entry.count.total} siap`">
           <span :class="entry.status === 'siap' ? 'bg-ui-hi' : entry.status === 'terbatas' ? 'bg-ui-warning' : 'bg-ui-error'" :style="{ width: `${percent(entry.count.ready, entry.count.total)}%` }" />
         </span>
         <span class="num inline-flex items-center justify-end gap-1 text-xs" :class="entry.status === 'siap' ? 'text-ui-hi' : entry.status === 'terbatas' ? 'font-semibold text-ui-warning' : 'font-semibold text-ui-error'">

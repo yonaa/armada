@@ -24,7 +24,7 @@ defineProps<{ summary: CategorySummary }>()
         <td class="w-full">
           {{ row.label }}
           <StatusBadge v-if="row.status !== 'siap'" :status="row.status" class="mt-1 flex w-fit" />
-          <span class="mt-1 flex h-1 bg-ui-accented" role="img" :aria-label="`${row.count.ready} dari ${row.count.total} siap`">
+          <span class="mt-1 flex h-1 overflow-hidden rounded-full bg-ui-accented" role="img" :aria-label="`${row.count.ready} dari ${row.count.total} siap`">
             <span class="bg-ui-hi" :style="{ width: `${percent(row.count.ready, row.count.total)}%` }" />
           </span>
         </td>
@@ -34,7 +34,7 @@ defineProps<{ summary: CategorySummary }>()
       </tr>
     </tbody>
     <tfoot>
-      <tr class="border-t-2 border-ui-hi font-semibold text-ui-hi">
+      <tr class="total text-ui-hi">
         <td class="px-2 py-1.5">Jumlah</td>
         <td class="r px-2" data-strength-total>{{ summary.count.total }}</td>
         <td class="r px-2">{{ summary.count.ready }}</td>

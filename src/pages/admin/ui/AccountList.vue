@@ -34,7 +34,7 @@ function toggle(accountId: string) {
 </script>
 
 <template>
-  <section aria-labelledby="account-title" data-accounts>
+  <section class="panel" aria-labelledby="account-title" data-accounts>
     <h2 id="account-title" class="h-section">Akun pengguna</h2>
     <p class="scope-label mt-1">Akun demo berbasis peran, tanpa nama orang. Ketuk cakupan untuk melihat depo atau wilayahnya.</p>
     <ChipGroup v-model="filter" class="mt-4" :options="options" label="Saring peran" />

@@ -8,7 +8,7 @@ defineProps<{ totals: CrewRoleTotal[] }>()
 </script>
 
 <template>
-  <section aria-labelledby="crew-role-title" data-crew-roles>
+  <section class="panel" aria-labelledby="crew-role-title" data-crew-roles>
     <h2 id="crew-role-title" class="text-sm font-semibold text-ui-hi">Per jabatan awak</h2>
     <ul class="mt-2 grid grid-cols-1 gap-x-6 md:grid-cols-2 xl:grid-cols-3">
       <li v-for="total in totals" :key="total.role" class="border-t border-ui-border py-2" :data-crew-role="total.role">

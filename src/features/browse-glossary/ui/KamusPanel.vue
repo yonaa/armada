@@ -43,17 +43,17 @@ onBeforeUnmount(() => document.removeEventListener('keydown', handleKeyDown))
 
 <template>
   <div class="fixed inset-0 z-[1200] bg-black/50" @click="glossaryStore.closeKamus()" />
-  <aside class="fixed inset-y-0 right-0 z-[1210] flex w-full max-w-[420px] flex-col border-l border-ui-border bg-ui-bg" role="dialog" aria-modal="true" aria-label="Kamus Armada" data-kamus>
+  <aside class="fixed inset-y-0 right-0 z-[1210] flex w-full max-w-[420px] flex-col sm:rounded-l-card border-l border-ui-border bg-ui-bg" role="dialog" aria-modal="true" aria-label="Kamus Armada" data-kamus>
     <header class="flex items-center justify-between gap-3 border-b border-ui-border px-4 py-3">
       <div>
-        <h2 class="text-base font-semibold text-ui-hi">Kamus Armada</h2>
+        <h2 class="text-xl font-bold text-ui-hi">Kamus Armada</h2>
         <p class="text-xs text-ui-muted">Arti setiap singkatan di layar, dalam bahasa sehari-hari.</p>
       </div>
-      <button type="button" class="grid h-10 w-10 place-items-center text-ui-muted hover:text-ui-hi" aria-label="Tutup kamus" @click="glossaryStore.closeKamus()">
+      <button type="button" class="grid h-10 w-10 place-items-center rounded text-ui-muted hover:bg-ui-elevated hover:text-ui-hi" aria-label="Tutup kamus" @click="glossaryStore.closeKamus()">
         <X :size="18" />
       </button>
     </header>
-    <label class="mx-4 mt-3 flex min-h-10 items-center gap-2 border border-ui-border px-3">
+    <label class="mx-4 mt-3 flex min-h-10 items-center searchbox gap-2 px-3">
       <Search :size="16" class="text-ui-muted" />
       <input ref="searchInput" v-model="query" class="w-full bg-transparent text-base text-ui-hi outline-none placeholder:text-ui-dimmed md:text-sm" placeholder="Cari istilah, mis. SSR" aria-label="Cari istilah" />
     </label>
@@ -62,7 +62,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', handleKeyDown))
         v-for="entry in entries"
         :key="entry.code"
         :data-kamus-code="entry.code"
-        :class="cn('border-b border-ui-border py-3', entry.code === highlightedCode && 'border-l-2 border-l-ui-primary bg-ui-primary/5 pl-3')"
+        :class="cn('border-b border-ui-border py-3', entry.code === highlightedCode && 'rounded bg-ui-primary/15 px-3')"
       >
         <dt class="font-semibold text-ui-hi">{{ entry.code }} <span class="font-normal text-ui-muted">· {{ entry.term }}</span></dt>
         <dd class="mt-0.5 text-ui-text">{{ entry.meaning }}</dd>

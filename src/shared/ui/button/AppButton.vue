@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { cn } from '@/shared/lib/utils'
 
-/** Primary action = orange outline. Never a solid fill (rule). Quiet = text-only. */
+/** Primary action = accent outline. Never a solid fill (rule). Quiet = text-only. */
 const props = withDefaults(defineProps<{ variant?: 'outline' | 'quiet'; size?: 'sm' | 'md'; class?: string }>(), {
   variant: 'outline',
   size: 'md',
@@ -13,10 +13,10 @@ const props = withDefaults(defineProps<{ variant?: 'outline' | 'quiet'; size?: '
   <button
     type="button"
     :class="cn(
-      'inline-flex items-center justify-center gap-1.5 font-medium disabled:cursor-not-allowed disabled:opacity-50',
-      props.size === 'sm' ? 'min-h-8 px-2 text-xs' : 'min-h-10 px-3 text-sm',
+      'inline-flex items-center justify-center gap-1.5 rounded font-bold disabled:cursor-not-allowed disabled:opacity-50',
+      props.size === 'sm' ? 'min-h-8 px-3 text-xs' : 'min-h-10 px-4 text-sm',
       props.variant === 'outline'
-        ? 'border border-ui-primary text-ui-primary-ink hover:bg-ui-primary/10'
+        ? 'border border-ui-primary text-ui-primary-ink hover:bg-ui-primary/15'
         : 'text-ui-primary-ink underline-offset-2 hover:underline',
       props.class,
     )"

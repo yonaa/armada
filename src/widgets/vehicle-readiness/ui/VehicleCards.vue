@@ -11,7 +11,7 @@ defineProps<{ groups: VehicleGroup[]; now: string }>()
 <template>
   <div class="space-y-6">
     <section v-for="group in groups" :key="group.region.id" :aria-label="group.region.name">
-      <h3 class="flex items-baseline justify-between gap-2 border-b-2 border-ui-hi pb-1 font-semibold text-ui-hi">
+      <h3 class="flex items-baseline justify-between gap-2 border-b border-ui-border-accented pb-1 font-semibold text-ui-hi">
         <EntityLink kind="region" :id="group.region.id">{{ group.region.name }}</EntityLink>
         <span class="num shrink-0 text-sm font-normal">{{ group.count.ready }} dari {{ group.count.total }} siap</span>
       </h3>

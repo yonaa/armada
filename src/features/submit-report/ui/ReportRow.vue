@@ -32,7 +32,7 @@ const reason = computed({
 </script>
 
 <template>
-  <li class="border-t border-ui-border py-3" :class="isChanged && 'border-l-2 border-l-ui-primary pl-3'" :data-report-row="asset.id">
+  <li class="border-t border-ui-border py-3" :class="isChanged && 'rounded border-transparent bg-ui-primary/15 px-3'" :data-report-row="asset.id">
     <div class="flex flex-wrap items-baseline justify-between gap-x-3">
       <span class="min-w-0">
         <EntityLink kind="asset" :id="asset.id" class="num font-semibold text-ui-hi">{{ asset.registration }}</EntityLink>

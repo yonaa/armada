@@ -37,7 +37,7 @@ const markers = new Map<string, L.Marker>()
 function pinIcon(pin: MapPin) {
   return L.divIcon({
     className: '',
-    iconSize: [20, 20],
+    iconSize: [24, 24],
     html: `<span class="pin" style="background:${classColor[pin.pinClass]}">${pin.pinClass}</span>`,
   })
 }
@@ -112,7 +112,7 @@ watch(
 </script>
 
 <template>
-  <section class="bg-ui-bg">
+  <section class="bg-ui-base">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 md:px-6">
       <span class="flex items-center gap-2 text-sm font-medium text-ui-hi"><MapIcon :size="16" /> Peta sebaran</span>
       <div class="order-3 flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto" role="tablist" aria-label="Lapisan peta">
@@ -122,8 +122,8 @@ watch(
           type="button"
           role="tab"
           :aria-selected="layer === candidate.id"
-          class="min-h-8 shrink-0 whitespace-nowrap border px-2 text-xs"
-          :class="layer === candidate.id ? 'border-ui-primary text-ui-primary-ink' : 'border-transparent text-ui-text hover:text-ui-hi'"
+          class="min-h-8 shrink-0 whitespace-nowrap rounded border px-3 text-xs font-bold"
+          :class="layer === candidate.id ? 'border-transparent bg-ui-primary/15 text-ui-primary-ink' : 'border-transparent text-ui-muted hover:text-ui-hi'"
           @click="layer = candidate.id"
         >
           {{ candidate.label }}
@@ -132,7 +132,7 @@ watch(
     </div>
     <div data-map class="relative" :style="{ height: `${height}px` }">
       <div ref="mapElement" class="h-full w-full" />
-      <form class="absolute left-3 top-3 z-[500] flex h-10 w-[calc(100%-24px)] max-w-[300px] items-center gap-2 border border-ui-border bg-ui-bg px-2" role="search" @submit.prevent="find">
+      <form class="absolute left-3 top-3 z-[500] flex h-10 w-[calc(100%-24px)] max-w-[300px] items-center searchbox gap-2 px-3" role="search" @submit.prevent="find">
         <Search :size="16" class="text-ui-muted" />
         <input
           v-model="query"
@@ -144,7 +144,7 @@ watch(
         />
         <datalist id="pin-names"><option v-for="pin in pins" :key="pin.id" :value="pin.name" /></datalist>
       </form>
-      <div class="absolute bottom-3 left-3 z-[500] flex flex-wrap gap-x-3 gap-y-1 border border-ui-border bg-ui-bg px-2 py-1 text-xs text-ui-text" aria-label="Keterangan peta">
+      <div class="absolute bottom-3 left-3 z-[500] flex flex-wrap gap-x-3 gap-y-1 rounded border border-ui-border-accented bg-ui-bg px-3 py-1.5 text-xs text-ui-text" aria-label="Keterangan peta">
         <span v-for="pinClass in ['A', 'B', 'C']" :key="pinClass" class="flex items-center gap-1">
           <span class="pin pin-legend" :style="{ background: classColor[pinClass] }">{{ pinClass }}</span>
           {{ classMeaning[pinClass] }}
@@ -155,11 +155,14 @@ watch(
 </template>
 
 <style>
-:root { --pin-a: rgb(194 65 12); --pin-b: rgb(161 98 7); --pin-c: rgb(37 99 235); } /* same in both themes: white letters must stay readable */
-.pin { display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3); color: #fff; font: 700 11px/1 'Libre Franklin', sans-serif; }
-.pin-legend { width: 16px; height: 16px; border-width: 1px; font-size: 11px; }
-.cluster { display: grid; place-items: center; min-width: 44px; width: fit-content; margin: 0 auto; padding: 0 6px; height: 28px; background: rgb(var(--ui-bg)); border: 2px solid rgb(var(--ui-primary)); color: rgb(var(--ui-text-highlighted)); font: 600 11px 'Libre Franklin', sans-serif; white-space: nowrap; }
+:root { --pin-a: rgb(43 123 119); --pin-b: rgb(132 65 165); --pin-c: rgb(12 94 176); } /* same in both themes: white letters must stay readable */
+.pin { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3); color: #fff; font: 700 12px/1 'Libre Franklin', sans-serif; }
+.pin-legend { width: 18px; height: 18px; border-width: 1px; }
+.cluster { display: grid; place-items: center; min-width: 44px; width: fit-content; margin: 0 auto; padding: 0 9px; height: 28px; border-radius: 14px; background: rgb(var(--ui-bg)); border: 2px solid rgb(var(--ui-primary)); color: rgb(var(--ui-text-highlighted)); font: 700 12px 'Libre Franklin', sans-serif; white-space: nowrap; }
 .leaflet-container { font-family: 'Libre Franklin', sans-serif; }
+.leaflet-bar a { font: 700 20px/28px 'Libre Franklin', sans-serif !important; text-indent: 0; }
+.leaflet-container .leaflet-control-attribution { padding: 2px 8px; border-top-left-radius: var(--ui-radius); background: rgb(var(--ui-bg)); color: rgb(var(--ui-text-muted)); font-size: 12px; }
+.leaflet-container .leaflet-control-attribution a { color: rgb(var(--ui-text)); }
 [data-map] .leaflet-container { background: rgb(var(--map-sea)); }
 .land { stroke: rgb(var(--map-coast)); fill: rgb(var(--map-abroad)); }
 .land-home { fill: rgb(var(--map-land)); }
@@ -170,6 +173,10 @@ watch(
 .leaflet-bar a, .leaflet-bar a:hover { background: rgb(var(--ui-bg)); border-color: rgb(var(--ui-border-accented)); color: rgb(var(--ui-text-highlighted)); }
 .leaflet-bar a.leaflet-disabled { background: rgb(var(--ui-bg-elevated)); color: rgb(var(--ui-text-dimmed)); }
 .leaflet-bar, .leaflet-bar a, .leaflet-tooltip { border-radius: var(--ui-radius) !important; }
-.leaflet-control-zoom { margin-bottom: 28px !important; }
-.island-label span { position: absolute; white-space: nowrap; transform: translate(-50%, -50%); font: 500 12px 'Libre Franklin', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--map-label)); pointer-events: none; }
+.leaflet-bar { overflow: hidden; border: 1px solid rgb(var(--ui-border-accented)) !important; }
+.leaflet-bar a { border-radius: 0 !important; }
+.leaflet-marker-icon:focus-visible { border-radius: 14px; }
+.leaflet-tooltip { padding: 8px 12px; }
+.leaflet-control-zoom { margin-bottom: 36px !important; }
+.island-label span { position: absolute; white-space: nowrap; transform: translate(-50%, -50%); font: 500 12px 'Libre Franklin', sans-serif; color: rgb(var(--map-label)); pointer-events: none; }
 </style>

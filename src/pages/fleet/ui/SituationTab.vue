@@ -10,7 +10,7 @@ import { SituationOverview } from '@/widgets/situation-board'
   <div class="pb-8 pt-6" data-situation-tab>
     <SituationOverview />
     <ActionList class="mt-12 max-w-4xl" />
-    <a href="#/situasi" class="mt-6 inline-flex min-h-10 items-center gap-1.5 border border-ui-primary px-3 text-sm font-medium text-ui-primary-ink hover:bg-ui-primary/10" data-situation-link>
+    <a href="#/situasi" class="mt-6 inline-flex min-h-10 items-center gap-1.5 rounded border border-ui-primary px-4 text-sm font-bold text-ui-primary-ink hover:bg-ui-primary/15" data-situation-link>
       Buka halaman Situasi lengkap <ArrowRight :size="16" aria-hidden="true" />
     </a>
   </div>

@@ -3,42 +3,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens (Primary Orange, Neutral Zinc, radius 0, font Libre Franklin). RGB triplets: rgb(var(--x) / a). Dark is the default. */
+/* Design tokens: black or white page, grey rounded cards, one teal accent, Libre Franklin only. RGB triplets: rgb(var(--x) / a). Dark is the default. */
 :root {
-  --ui-base: 9 9 11; --ui-bg: 24 24 27; --ui-bg-elevated: 39 39 42; --ui-bg-accented: 63 63 70;
-  --ui-border: 52 52 58; --ui-border-accented: 82 82 91;
-  --ui-text-highlighted: 247 247 247; --ui-text: 212 212 216; --ui-text-muted: 161 161 170; --ui-text-dimmed: 135 135 145;
-  --ui-primary: 245 128 32; --ui-secondary: 96 165 250; --ui-success: 0 220 130; --ui-error: 248 113 113; --ui-info: 96 165 250;
-  --ui-warning: 250 204 21;
-  --ui-primary-ink: 251 146 60; /* primary-400: orange text that passes contrast */
-  --ui-on-primary: 20 20 20; /* text on a solid orange counter */
-  --ui-group: 58 44 32; /* command subtotal row (warm tint of primary on neutral) */
-  --map-sea: 12 18 24; --map-land: 52 52 58; --map-abroad: 30 31 35; --map-coast: 98 98 108; --map-label: 176 176 186;
-  --ui-radius: 0px;
-  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  --ui-base: 0 0 0; --ui-bg: 26 26 26; --ui-bg-elevated: 41 41 41; --ui-bg-accented: 65 65 65;
+  --ui-border: 41 41 41; --ui-border-accented: 65 65 65;
+  --ui-text-highlighted: 255 255 255; --ui-text: 229 229 229; --ui-text-muted: 163 163 163; --ui-text-dimmed: 154 154 154;
+  --ui-primary: 83 166 162; --ui-secondary: 111 176 240; --ui-success: 76 192 97; --ui-error: 240 130 122; --ui-info: 111 176 240;
+  --ui-warning: 217 181 42;
+  --ui-primary-ink: 83 166 162; /* accent as text */
+  --ui-on-primary: 0 0 0; /* text on the solid accent counter */
+  --ui-group: 32 47 46; /* subtotal row: soft tint of the accent */
+  --map-sea: 10 14 15; --map-land: 56 56 56; --map-abroad: 26 26 26; --map-coast: 92 92 92; --map-label: 190 190 190;
+  --ui-radius: 10px; --ui-radius-card: 15px;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --ui-base: 250 250 250; --ui-bg: 255 255 255; --ui-bg-elevated: 244 244 245; --ui-bg-accented: 228 228 231;
-  --ui-border: 228 228 231; --ui-border-accented: 212 212 216;
-  --ui-text-highlighted: 20 20 20; --ui-text: 82 82 91; --ui-text-muted: 113 113 122; --ui-text-dimmed: 161 161 170;
-  --ui-primary: 245 128 32; --ui-secondary: 245 158 11; --ui-success: 0 193 106; --ui-error: 220 38 38; --ui-info: 59 130 246;
-  --ui-warning: 161 98 7; /* warning-700: readable on white */
-  --ui-primary-ink: 194 65 12; /* primary-700 */
-  --ui-on-primary: 20 20 20;
-  --ui-group: 232 220 205;
-  --map-sea: 220 230 236; --map-land: 255 255 255; --map-abroad: 244 244 245; --map-coast: 212 212 216; --map-label: 113 113 122;
+  --ui-base: 255 255 255; --ui-bg: 245 245 245; --ui-bg-elevated: 235 235 235; --ui-bg-accented: 217 217 217;
+  --ui-border: 225 225 225; --ui-border-accented: 205 205 207;
+  --ui-text-highlighted: 0 0 0; --ui-text: 38 38 38; --ui-text-muted: 94 94 94; --ui-text-dimmed: 100 100 100;
+  --ui-primary: 43 123 119; --ui-secondary: 12 94 176; --ui-success: 30 114 43; --ui-error: 170 44 37; --ui-info: 12 94 176;
+  --ui-warning: 113 89 0;
+  --ui-primary-ink: 34 102 98; /* a little deeper than the accent, so it also reads on its own soft tint */
+  --ui-on-primary: 255 255 255;
+  --ui-group: 215 231 230;
+  --map-sea: 222 234 234; --map-land: 255 255 255; --map-abroad: 242 244 244; --map-coast: 190 198 198; --map-label: 94 94 94;
   color-scheme: light;
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid rgb(var(--ui-primary)); outline-offset: 2px; }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--ui-bg-accented)) transparent; }
 }
 
 body { @apply bg-ui-base font-sans text-sm text-ui-text antialiased; }
 .num { font-variant-numeric: tabular-nums; }
-.tbl { @apply w-full border border-ui-border bg-ui-bg text-xs; border-collapse: collapse; }
-.tbl th { @apply bg-ui-elevated px-2 py-1.5 text-left align-bottom text-xs font-semibold text-ui-muted; }
-.tbl td { @apply border-t border-ui-border px-2 py-1.5 align-middle; }
+/* rounded card; no overflow clipping (it would cut the caption); separate borders because collapsed tables cannot have round corners */
+.tbl { @apply w-full rounded-card bg-ui-bg text-xs; border-collapse: separate; border-spacing: 0; }
+.tbl th { @apply px-2.5 py-2 text-left align-bottom text-xs font-bold text-ui-muted; }
+.tbl td { @apply border-t border-ui-border px-2.5 py-2 align-middle; }
+.tbl .total td { @apply border-t-2 border-ui-border-accented font-bold; }
 .tbl .r { @apply text-right; }
 .scroll-x { @apply overflow-x-auto; -webkit-overflow-scrolling: touch; }
-.h-section { @apply text-xl font-semibold text-ui-hi; }
-.headline { @apply text-base font-semibold text-ui-hi md:text-xl; }
+/* text-sized links keep their look but get a tap area of at least 24px */
+.hit { position: relative; }
+.hit::after { content: ''; position: absolute; inset: -4px 0; }
+.hit-wide::after { inset: -4px -8px; }
+/* search box: the wrapper shows the focus ring for the bare input inside it */
+.searchbox { @apply rounded border border-ui-border-accented bg-ui-bg; }
+.searchbox:focus-within { @apply border-ui-primary; outline: 2px solid rgb(var(--ui-primary)); outline-offset: 1px; }
+.panel { @apply rounded-card bg-ui-bg p-4 md:p-5; }
+.h-section { @apply text-xl font-bold text-ui-hi; }
+.headline { @apply text-base font-bold text-ui-hi md:text-xl; }
 .scope-label { @apply text-xs text-ui-muted; }

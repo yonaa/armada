@@ -16,14 +16,14 @@ const model = defineModel<T>({ required: true })
       role="radio"
       :aria-checked="model === option.value"
       :class="cn(
-        'inline-flex min-h-10 items-center gap-1.5 border px-3 text-sm',
-        model === option.value ? 'border-ui-primary text-ui-primary-ink' : 'border-ui-border text-ui-text hover:border-ui-border-accented',
+        'inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold',
+        model === option.value ? 'border-ui-primary bg-ui-primary/15 text-ui-primary-ink' : 'border-ui-border-accented text-ui-text hover:border-ui-primary',
       )"
       :data-chip="option.value"
       @click="model = option.value"
     >
       {{ option.label }}
-      <span v-if="option.count !== undefined" class="num text-xs text-ui-muted">{{ option.count }}</span>
+      <span v-if="option.count !== undefined" class="num text-xs" :class="model === option.value ? 'text-ui-primary-ink' : 'text-ui-muted'">{{ option.count }}</span>
     </button>
   </div>
 </template>

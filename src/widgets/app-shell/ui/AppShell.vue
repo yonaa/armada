@@ -20,7 +20,7 @@ const isDrawerOpen = ref(false)
     <AppSidebar :is-expanded="isExpanded" :is-drawer-open="isDrawerOpen" @toggle="isExpanded = !isExpanded" @close-drawer="isDrawerOpen = false" />
     <div class="flex min-w-0 flex-1 flex-col">
       <AppTopBar @open-menu="isDrawerOpen = true" />
-      <p class="flex shrink-0 items-center gap-1.5 border-b border-ui-border bg-ui-elevated px-4 py-1 text-xs text-ui-text md:px-6" data-demo-notice>
+      <p class="flex shrink-0 items-center gap-1.5 bg-ui-bg px-4 py-1 text-xs text-ui-text md:px-6" data-demo-notice>
         <Info :size="14" class="shrink-0" /> {{ DEMO_NOTICE }}
       </p>
       <slot />

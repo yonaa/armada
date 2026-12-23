@@ -66,7 +66,7 @@ function badgeLabel(event: RecordEvent) {
 
     <p v-if="!filtered.length" class="mt-6 text-ui-text">Tidak ada catatan dengan saringan ini.</p>
     <section v-for="day in days" :key="day.label" class="mt-6 max-w-3xl" :aria-label="day.label">
-      <h3 class="border-b-2 border-ui-hi pb-1 text-sm font-semibold text-ui-hi">{{ day.label }}</h3>
+      <h3 class="border-b border-ui-border-accented pb-1 text-sm font-semibold text-ui-hi">{{ day.label }}</h3>
       <ol>
         <li v-for="event in day.events" :key="event.id" class="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 border-b border-ui-border py-2" data-record-event :data-record-event-kind="event.kind">
           <span class="num text-xs text-ui-muted">{{ formatTime(event.at) }}</span>

@@ -18,7 +18,7 @@ const rows = computed(() => (props.meanings ? defaultRows.map((row) => ({ ...row
 </script>
 
 <template>
-  <section aria-label="Arti status" data-status-legend>
+  <section class="panel" aria-label="Arti status" data-status-legend>
     <h3 class="text-sm font-semibold text-ui-hi">Arti status</h3>
     <dl class="mt-2 space-y-2">
       <div v-for="row in rows" :key="row.status">

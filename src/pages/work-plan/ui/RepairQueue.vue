@@ -10,7 +10,7 @@ const waiting = computed(() => props.queue.reduce((sum, group) => sum + group.co
 </script>
 
 <template>
-  <section aria-labelledby="repair-title" data-repair-queue>
+  <section class="panel" aria-labelledby="repair-title" data-repair-queue>
     <h2 id="repair-title" class="h-section">Antrean perbaikan</h2>
     <p class="scope-label mt-1">{{ waiting }} alat tidak siap, dikelompokkan menurut alasannya. Ketuk jenis alat untuk melihat daftarnya.</p>
     <p v-if="!queue.length" class="mt-4 text-ui-text">Tidak ada alat yang menunggu perbaikan.</p>

@@ -22,7 +22,7 @@ export default {
         xl: ['20px', { lineHeight: '28px', letterSpacing: '-0.2px' }],
         '2xl': ['24px', { lineHeight: '32px' }],
       },
-      borderRadius: { DEFAULT: 'var(--ui-radius)' },
+      borderRadius: { DEFAULT: 'var(--ui-radius)', card: 'var(--ui-radius-card)' },
     },
   },
   plugins: [],

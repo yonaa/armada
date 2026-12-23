@@ -83,15 +83,15 @@ let closeOpenPopover: (() => void) | null = null
   <Teleport to="body">
     <div
       ref="panel"
-      class="fixed z-[1100] overflow-y-auto border border-ui-border bg-ui-bg p-3 text-sm shadow-lg"
+      class="fixed z-[1100] overflow-y-auto rounded-card border border-ui-border-accented bg-ui-bg p-3 text-sm shadow-xl"
       :style="position"
       role="dialog"
       :aria-label="title"
       data-popover
     >
       <div class="mb-1 flex items-center justify-between gap-3">
-        <span class="text-xs font-semibold uppercase text-ui-muted">{{ title }}</span>
-        <button type="button" class="grid h-8 w-8 place-items-center text-ui-muted hover:text-ui-hi" aria-label="Tutup" @click="close">
+        <span class="text-xs font-bold text-ui-muted">{{ title }}</span>
+        <button type="button" class="grid h-8 w-8 place-items-center rounded text-ui-muted hover:bg-ui-elevated hover:text-ui-hi" aria-label="Tutup" @click="close">
           <X :size="16" />
         </button>
       </div>

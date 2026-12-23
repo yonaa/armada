@@ -19,7 +19,9 @@ function defaultMapHeight() {
 }
 
 const drawer = useDrawer(page, handle, () => {
-  mapTop.value = page.value?.querySelector<HTMLElement>('[data-map-slot]')?.offsetTop ?? 0
+  // Top of the map itself, below its own toolbar; otherwise the drawer hides the map legend.
+  const map = page.value?.querySelector('[data-map]') ?? page.value?.querySelector('[data-map-slot]')
+  mapTop.value = map && page.value ? Math.round(map.getBoundingClientRect().top - page.value.getBoundingClientRect().top) : 0
 
   return mapTop.value + defaultMapHeight()
 })
@@ -47,7 +49,7 @@ function chooseTab(tab: string) {
 
     <div
       :class="cn(
-        'absolute inset-0 z-[1010] flex flex-col border-t border-ui-border bg-ui-bg shadow-[0_-4px_12px_rgb(0_0_0/0.08)]',
+        'absolute inset-0 z-[1010] flex flex-col rounded-t-card border-t border-ui-border-accented bg-ui-base shadow-[0_-4px_12px_rgb(0_0_0/0.08)]',
         !drawer.isDragging.value && 'ease-out motion-safe:transition-transform motion-safe:duration-300',
       )"
       :style="{ transform: `translateY(${drawer.offset.value}px)` }"
@@ -64,13 +66,13 @@ function chooseTab(tab: string) {
       >
         <button
           type="button"
-          class="flex h-7 w-full cursor-grab touch-none flex-col items-center justify-center gap-0.5 active:cursor-grabbing"
+          class="flex h-7 w-full cursor-grab touch-none flex-col items-center justify-center gap-0.5 rounded active:cursor-grabbing"
           :aria-expanded="drawer.snap.value === 'expanded'"
           :aria-label="handleLabels[drawer.snap.value]"
           data-drawer-handle
           @click="drawer.cycle()"
         >
-          <span class="h-1 w-10 bg-ui-border-accented" />
+          <span class="h-1 w-10 rounded-full bg-ui-border-accented" />
           <span v-if="drawer.snap.value === 'default'" class="text-xs leading-3 text-ui-muted">Tarik ke atas untuk melihat semua data</span>
         </button>
         <div class="flex touch-pan-x overflow-x-auto border-b border-ui-border" role="tablist">
@@ -81,8 +83,8 @@ function chooseTab(tab: string) {
             role="tab"
             :aria-selected="activeTab === tab"
             :class="cn(
-              '-mb-px min-h-10 shrink-0 whitespace-nowrap border-b-2 px-3 text-sm',
-              activeTab === tab ? 'border-ui-primary text-ui-primary-ink' : 'border-transparent text-ui-text hover:text-ui-hi',
+              '-mb-px min-h-10 shrink-0 whitespace-nowrap border-b-2 px-3 text-sm font-bold -outline-offset-2',
+              activeTab === tab ? 'border-ui-primary text-ui-primary-ink' : 'border-transparent text-ui-muted hover:text-ui-hi',
             )"
             @click="chooseTab(tab)"
           >
