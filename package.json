@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5181",
-    "build": "vue-tsc -b && vite build",
+    "build": "vue-tsc -b && vite build && cp -R intro/. dist/",
     "preview": "vite preview",
     "test": "vitest run",
     "check": "bun scripts/check-totals.ts",

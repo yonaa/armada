@@ -2,7 +2,9 @@
 
 A fleet readiness and schedule dashboard for a public transport company, in plain Indonesian. It shows how many buses, trucks, ships and planes are ready, what is not, why, and whether planned departures can be met.
 
-**Live:** https://yonaa.github.io/armada/
+Introduction: https://yonaa.github.io/armada/
+
+Demo: https://yonaa.github.io/armada/demo/
 
 > **Data demo — perusahaan, lokasi dan angka fiktif.**
 > Lintas Nusa, its depots, divisions, vehicles and every number here are invented. City names only place the pins; positions are city centres moved by a seeded offset.
