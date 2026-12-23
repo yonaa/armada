@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (Primary Orange, Neutral Zinc, radius 0, font Libre Franklin). RGB triplets: rgb(var(--x) / a). Dark is the default. */
+:root {
+  --ui-base: 9 9 11; --ui-bg: 24 24 27; --ui-bg-elevated: 39 39 42; --ui-bg-accented: 63 63 70;
+  --ui-border: 52 52 58; --ui-border-accented: 82 82 91;
+  --ui-text-highlighted: 247 247 247; --ui-text: 212 212 216; --ui-text-muted: 161 161 170; --ui-text-dimmed: 135 135 145;
+  --ui-primary: 245 128 32; --ui-secondary: 96 165 250; --ui-success: 0 220 130; --ui-error: 248 113 113; --ui-info: 96 165 250;
+  --ui-warning: 250 204 21;
+  --ui-primary-ink: 251 146 60; /* primary-400: orange text that passes contrast */
+  --ui-on-primary: 20 20 20; /* text on a solid orange counter */
+  --ui-group: 58 44 32; /* command subtotal row (warm tint of primary on neutral) */
+  --map-sea: 12 18 24; --map-land: 52 52 58; --map-abroad: 30 31 35; --map-coast: 98 98 108; --map-label: 176 176 186;
+  --ui-radius: 0px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --ui-base: 250 250 250; --ui-bg: 255 255 255; --ui-bg-elevated: 244 244 245; --ui-bg-accented: 228 228 231;
+  --ui-border: 228 228 231; --ui-border-accented: 212 212 216;
+  --ui-text-highlighted: 20 20 20; --ui-text: 82 82 91; --ui-text-muted: 113 113 122; --ui-text-dimmed: 161 161 170;
+  --ui-primary: 245 128 32; --ui-secondary: 245 158 11; --ui-success: 0 193 106; --ui-error: 220 38 38; --ui-info: 59 130 246;
+  --ui-warning: 161 98 7; /* warning-700: readable on white */
+  --ui-primary-ink: 194 65 12; /* primary-700 */
+  --ui-on-primary: 20 20 20;
+  --ui-group: 232 220 205;
+  --map-sea: 220 230 236; --map-land: 255 255 255; --map-abroad: 244 244 245; --map-coast: 212 212 216; --map-label: 113 113 122;
+  color-scheme: light;
+}
+
+body { @apply bg-ui-base font-sans text-sm text-ui-text antialiased; }
+.num { font-variant-numeric: tabular-nums; }
+.tbl { @apply w-full border border-ui-border bg-ui-bg text-xs; border-collapse: collapse; }
+.tbl th { @apply bg-ui-elevated px-2 py-1.5 text-left align-bottom text-xs font-semibold text-ui-muted; }
+.tbl td { @apply border-t border-ui-border px-2 py-1.5 align-middle; }
+.tbl .r { @apply text-right; }
+.scroll-x { @apply overflow-x-auto; -webkit-overflow-scrolling: touch; }
+.h-section { @apply text-xl font-semibold text-ui-hi; }
+.headline { @apply text-base font-semibold text-ui-hi md:text-xl; }
+.scope-label { @apply text-xs text-ui-muted; }
