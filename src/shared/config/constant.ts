@@ -2,6 +2,6 @@ export const TITLE = 'Armada'
 
 export const SUBTITLE = 'Kesiapan dan jadwal armada Lintas Nusa'
 
-export const VERSION = '1.3.1'
+export const VERSION = '1.3.2'
 
 export const DEMO_NOTICE = 'Data demo — perusahaan, lokasi dan angka fiktif'

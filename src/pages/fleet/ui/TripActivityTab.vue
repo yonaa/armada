@@ -57,7 +57,7 @@ const badgeStatus: Record<ActivityStatus, BadgeStatus> = { sesuai: 'siap', 'di-b
     <p class="mt-1 max-w-[72ch] text-ui-text">{{ headline.detail }}</p>
     <p class="scope-label mt-1 max-w-[72ch]">
       <GlossaryTerm code="Realisasi" /> 4 pekan terakhir yang sudah selesai. Sesuai rencana bila {{ ACHIEVEMENT_TARGET_PERCENT }}% atau lebih
-      <GlossaryTerm code="Perjalanan">perjalanan</GlossaryTerm> terlaksana (garis toska).
+      <GlossaryTerm code="Perjalanan">perjalanan</GlossaryTerm> terlaksana (garis oranye).
     </p>
 
     <section class="panel mt-8 max-w-3xl" aria-labelledby="activity-weeks-title">

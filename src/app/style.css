@@ -3,16 +3,16 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens: black or white page, grey rounded cards, one teal accent, Libre Franklin only. RGB triplets: rgb(var(--x) / a). Dark is the default. */
+/* Design tokens: black or white page, grey rounded cards, one orange accent, Libre Franklin only. RGB triplets: rgb(var(--x) / a). Dark is the default. */
 :root {
   --ui-base: 0 0 0; --ui-bg: 26 26 26; --ui-bg-elevated: 41 41 41; --ui-bg-accented: 65 65 65;
   --ui-border: 41 41 41; --ui-border-accented: 65 65 65;
   --ui-text-highlighted: 255 255 255; --ui-text: 229 229 229; --ui-text-muted: 163 163 163; --ui-text-dimmed: 154 154 154;
-  --ui-primary: 83 166 162; --ui-secondary: 111 176 240; --ui-success: 76 192 97; --ui-error: 240 130 122; --ui-info: 111 176 240;
-  --ui-warning: 217 181 42;
-  --ui-primary-ink: 83 166 162; /* accent as text */
+  --ui-primary: 245 128 32; --ui-secondary: 111 176 240; --ui-success: 76 192 97; --ui-error: 242 112 132; --ui-info: 111 176 240;
+  --ui-warning: 230 200 50;
+  --ui-primary-ink: 245 128 32; /* accent as text */
   --ui-on-primary: 0 0 0; /* text on the solid accent counter */
-  --ui-group: 32 47 46; /* subtotal row: soft tint of the accent */
+  --ui-group: 50 37 26; /* subtotal row: soft tint of the accent */
   --map-sea: 10 14 15; --map-land: 56 56 56; --map-abroad: 26 26 26; --map-coast: 92 92 92; --map-label: 190 190 190;
   --ui-radius: 10px; --ui-radius-card: 15px;
   color-scheme: dark;
@@ -22,11 +22,11 @@
   --ui-base: 255 255 255; --ui-bg: 245 245 245; --ui-bg-elevated: 235 235 235; --ui-bg-accented: 217 217 217;
   --ui-border: 225 225 225; --ui-border-accented: 205 205 207;
   --ui-text-highlighted: 0 0 0; --ui-text: 38 38 38; --ui-text-muted: 94 94 94; --ui-text-dimmed: 100 100 100;
-  --ui-primary: 43 123 119; --ui-secondary: 12 94 176; --ui-success: 30 114 43; --ui-error: 170 44 37; --ui-info: 12 94 176;
-  --ui-warning: 113 89 0;
-  --ui-primary-ink: 34 102 98; /* a little deeper than the accent, so it also reads on its own soft tint */
+  --ui-primary: 168 75 0; --ui-secondary: 12 94 176; --ui-success: 30 114 43; --ui-error: 176 21 63; --ui-info: 12 94 176;
+  --ui-warning: 107 89 0;
+  --ui-primary-ink: 150 66 0; /* a little deeper than the accent, so it also reads on its own soft tint */
   --ui-on-primary: 255 255 255;
-  --ui-group: 215 231 230;
+  --ui-group: 247 227 210;
   --map-sea: 222 234 234; --map-land: 255 255 255; --map-abroad: 242 244 244; --map-coast: 190 198 198; --map-label: 94 94 94;
   color-scheme: light;
 }

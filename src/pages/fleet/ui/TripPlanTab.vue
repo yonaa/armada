@@ -88,7 +88,7 @@ const barButton = (isActive: boolean) =>
 
     <section class="mt-12" aria-labelledby="plan-units-title">
       <h2 id="plan-units-title" class="h-section">Per divisi</h2>
-      <p class="scope-label mt-1">Divisi yang kekurangan kendaraan atau awak siap di atas. Batang = siap sekarang, garis toska = yang dibutuhkan rencana.</p>
+      <p class="scope-label mt-1">Divisi yang kekurangan kendaraan atau awak siap di atas. Batang = siap sekarang, garis oranye = yang dibutuhkan rencana.</p>
       <p v-if="!visibleRows.length" class="mt-6 text-ui-text">Tidak ada divisi dengan saringan ini.</p>
       <ul class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <li v-for="row in visibleRows" :key="row.unit.id" class="panel" :data-plan-unit="row.unit.id" :data-plan-check="row.check">
