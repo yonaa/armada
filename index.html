@@ -8,7 +8,8 @@
       // Before the first paint: dark unless this browser chose light (see src/shared/lib/useTheme.ts)
       try { if (localStorage.getItem('armada-theme') === 'light') document.documentElement.dataset.theme = 'light' } catch (error) {}
     </script>
-    <title>Armada – Kesiapan dan jadwal armada</title>
+    <script defer src="../../back.js"></script>
+<title>Armada – Kesiapan dan jadwal armada</title>
   </head>
   <body>
     <div id="app"></div>
