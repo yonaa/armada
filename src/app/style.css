@@ -22,10 +22,10 @@
   --ui-base: 255 255 255; --ui-bg: 245 245 245; --ui-bg-elevated: 235 235 235; --ui-bg-accented: 217 217 217;
   --ui-border: 225 225 225; --ui-border-accented: 205 205 207;
   --ui-text-highlighted: 0 0 0; --ui-text: 38 38 38; --ui-text-muted: 94 94 94; --ui-text-dimmed: 100 100 100;
-  --ui-primary: 168 75 0; --ui-secondary: 12 94 176; --ui-success: 30 114 43; --ui-error: 176 21 63; --ui-info: 12 94 176;
+  --ui-primary: 224 101 0; --ui-secondary: 12 94 176; --ui-success: 30 114 43; --ui-error: 176 21 63; --ui-info: 12 94 176;
   --ui-warning: 107 89 0;
-  --ui-primary-ink: 150 66 0; /* a little deeper than the accent, so it also reads on its own soft tint */
-  --ui-on-primary: 255 255 255;
+  --ui-primary-ink: 163 72 0; /* a little deeper than the accent, so it also reads on its own soft tint */
+  --ui-on-primary: 0 0 0;
   --ui-group: 247 227 210;
   --map-sea: 222 234 234; --map-land: 255 255 255; --map-abroad: 242 244 244; --map-coast: 190 198 198; --map-label: 94 94 94;
   color-scheme: light;
